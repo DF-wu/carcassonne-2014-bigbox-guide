@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Noto CJK fonts and poppler-utils
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk poppler-utils
+
+      - name: Install Python dependencies and Chromium
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          python -m playwright install chromium --with-deps
+
+      - name: Build web manual
+        run: python scripts/build.py
+
+      - name: Render and verify 4-page A4 PDF
+        run: python scripts/render_pdf.py
+
+      - name: Run terminology, asset, privacy, and PDF audits
+        run: python scripts/lint_terms.py --check-pdf
+
+      - name: Upload built A4 PDF artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: carcassonne-2014-bigbox-quickstart-pdf
+          path: dist/Carcassonne_2014_BigBox_快速上手與規則速查手冊.pdf
+          retention-days: 7
