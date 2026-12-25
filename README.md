@@ -72,5 +72,5 @@ python scripts/lint_terms.py --check-pdf
 
 ## 版權聲明
 
-- 本儲存庫的網頁程式碼、排版樣式、自動化腳本與整理文字採 [MIT License](LICENSE) 授權。
+- 本儲存庫的網頁程式碼、排版樣式、自動化腳本與整理文字採 [MITNC-1.1](LICENSE) 授權（MIT + No Capture，source-available，並非 OSI 開源授權）。
 - *Carcassonne*（卡卡頌）相關商標、規則、插畫與圖示版權歸原權利人（Klaus-Jürgen Wrede、Hans im Glück Verlags-GmbH、Doris Matthäus、Z-Man Games、新天鵝堡）所有；本專案**不包含**完整官方說明書或可列印遊戲版圖，僅作非營利玩家規則速查使用。
